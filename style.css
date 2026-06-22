@@ -1,0 +1,21 @@
+body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #000; color: #fff; font-family: 'Courier New', Courier, monospace; overflow: hidden; }
+
+#game-container { text-align: center; }
+
+#game { 
+    width: 600px; height: 200px; border-bottom: 5px solid #fff; 
+    position: relative; overflow: hidden; 
+    animation: cycleColors 5s infinite linear; 
+}
+
+#character { width: 50px; height: 50px; background-color: #00ffcc; position: absolute; bottom: 0; left: 50px; }
+#block { width: 40px; height: 60px; background-color: #ff0055; position: absolute; bottom: 0; left: 600px; }
+
+.animate-jump { animation: jump 0.5s linear; }
+.animate-block { animation: move 1.2s infinite linear; }
+
+@keyframes jump { 0% { bottom: 0; } 30% { bottom: 120px; } 70% { bottom: 120px; } 100% { bottom: 0; } }
+@keyframes move { 0% { left: 600px; } 100% { left: -50px; } }
+@keyframes cycleColors { 0% { filter: hue-rotate(0deg) saturate(2); } 100% { filter: hue-rotate(360deg) saturate(2); } }
+
+#score { margin-top: 20px; font-size: 24px; text-transform: uppercase; letter-spacing: 5px; }
